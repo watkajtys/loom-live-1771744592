@@ -2,9 +2,9 @@
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Lumina Focus: Dashboard Hub</title>
+<title>Lumina Focus: Midnight Forest Hub</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
@@ -12,26 +12,28 @@
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#38bdf8",
-                        "primary-glow": "rgba(56, 189, 248, 0.4)",
-                        "background-light": "#f6f8f8",
-                        "background-dark": "#0f172a",
-                        "glass-surface": "rgba(15, 23, 42, 0.6)",
-                        "glass-border": "rgba(255, 255, 255, 0.08)",
-                        "glass-highlight": "rgba(255, 255, 255, 0.05)",
+                        "primary": "#4ade80","primary-glow": "rgba(74, 222, 128, 0.4)",
+                        "background-dark": "#022c22",
+                        "glass-surface": "rgba(6, 78, 59, 0.3)",
+                        "glass-border": "rgba(110, 231, 183, 0.2)",
+                        "glass-highlight": "rgba(167, 243, 208, 0.1)",
                     },
                     fontFamily: {
-                        "display": ["Inter", "sans-serif"]
+                        "display": ["Quicksand", "sans-serif"],
+                        "sans": ["Quicksand", "sans-serif"]
                     },
-                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                    borderRadius: {
+                        "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "3xl": "2.5rem", "full": "9999px"
+                    },
                     boxShadow: {
-                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.3)",
-                        "inner-light": "inset 0 1px 0 0 rgba(255, 255, 255, 0.05)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.4)",
+                        "inner-light": "inset 0 1px 0 0 rgba(167, 243, 208, 0.1)",
                         "glow": "0 0 40px -10px var(--tw-shadow-color)",
+                        "forest-glow": "0 0 20px rgba(74, 222, 128, 0.25)",
                     },
                     backgroundImage: {
                         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-                        'nebula': 'linear-gradient(to bottom right, #0f172a, #1e1b4b, #312e81)',
+                        'forest-gradient': 'linear-gradient(to bottom right, #022c22, #064e3b, #1e1b4b)',
                     }
                 },
             },
@@ -39,27 +41,29 @@
     </script>
 <style>
         body {
-            font-family: 'Inter', sans-serif;
-        }::-webkit-scrollbar {
-            width: 4px;
+            font-family: 'Quicksand', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
         }
         ::-webkit-scrollbar-track {
             background: transparent; 
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1); 
+            background: rgba(74, 222, 128, 0.15); 
             border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.2); 
-        }.glass-panel {
-            background: rgba(15, 23, 42, 0.45);
-            backdrop-filter: blur(32px);
-            -webkit-backdrop-filter: blur(32px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(74, 222, 128, 0.3); 
+        }
+        .glass-panel {
+            background: rgba(6, 78, 59, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(110, 231, 183, 0.15);
             box-shadow: 
-                0 4px 6px -1px rgba(0, 0, 0, 0.1), 
-                0 2px 4px -1px rgba(0, 0, 0, 0.06),
+                0 4px 20px -1px rgba(0, 0, 0, 0.3), 
+                0 2px 4px -1px rgba(0, 0, 0, 0.2),
                 inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
         }input[type=range] {
             -webkit-appearance: none;
@@ -68,13 +72,13 @@
         }
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            height: 12px;
-            width: 12px;
-            border-radius: 50%;
-            background: #38bdf8;
+            height: 18px;
+            width: 14px;
+            border-radius: 40% 60% 60% 40% / 40% 50% 50% 60%;background: #4ade80;
             cursor: pointer;
-            margin-top: -4px;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            margin-top: -7px;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.6);
+            transform: rotate(45deg);
         }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
@@ -82,7 +86,8 @@
             cursor: pointer;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 2px;
-        }.vertical-slider-container {
+        }
+        .vertical-slider-container {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -92,255 +97,267 @@
             transform: rotate(-90deg);
             width: 100px; 
             height: 4px;
-        }.ambient-bg {
+        }
+        .ambient-bg {
             background: 
-                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 40%),
-                radial-gradient(circle at 50% 50%, rgba(49, 46, 129, 0.2) 0%, transparent 60%);
-            animation: pulse-bg 12s ease-in-out infinite alternate;
+                radial-gradient(circle at 15% 25%, rgba(16, 185, 129, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(79, 70, 229, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(6, 78, 59, 0.4) 0%, transparent 60%);
+            animation: pulse-bg 15s ease-in-out infinite alternate;
         }
         @keyframes pulse-bg {
             0% { transform: scale(1); opacity: 0.8; }
             100% { transform: scale(1.05); opacity: 1; }
         }
         .custom-checkbox:checked {
-            background-color: #38bdf8;
-            border-color: #38bdf8;
-        }.orbital-ring {
-            animation: spin 20s linear infinite;
+            background-color: #4ade80;
+            border-color: #4ade80;
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
+        .custom-checkbox {
+            border-radius: 50%;}
+        .orbital-ring {
+            animation: spin 24s linear infinite;
         }
         @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
         .orbital-ring-reverse {
-            animation: spin-reverse 25s linear infinite;
+            animation: spin-reverse 30s linear infinite;
         }
         @keyframes spin-reverse {
             from { transform: rotate(360deg); }
             to { transform: rotate(0deg); }
         }
+        .moss-border {
+            border-color: rgba(110, 231, 183, 0.3);
+            box-shadow: 0 0 15px -5px rgba(52, 211, 153, 0.3);
+        }
     </style>
 </head>
-<body class="bg-background-dark text-slate-100 min-h-screen overflow-hidden flex flex-col relative selection:bg-primary selection:text-white">
-<div class="fixed inset-0 z-0 bg-[#0f172a]">
+<body class="bg-background-dark text-slate-100 min-h-screen overflow-hidden flex flex-col relative selection:bg-emerald-500 selection:text-white">
+<div class="fixed inset-0 z-0 bg-forest-gradient">
 <div class="absolute inset-0 ambient-bg w-full h-full"></div>
-<div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+<div class="absolute inset-0 opacity-[0.06] pointer-events-none mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.75%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[100px] animate-pulse"></div>
+<div class="absolute bottom-1/3 right-1/4 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px]"></div>
 </div>
-<nav class="relative z-10 w-full px-8 py-5 flex justify-between items-center glass-panel border-b border-b-glass-border/30 bg-opacity-20 backdrop-blur-xl">
+<nav class="relative z-10 w-full px-8 py-5 flex justify-between items-center glass-panel border-b border-b-glass-border/30 bg-opacity-20 backdrop-blur-xl rounded-b-3xl mx-4 mt-2 max-w-[calc(100%-2rem)]">
 <div class="flex items-center gap-3">
-<div class="p-1.5 rounded-lg bg-primary/10 border border-primary/20">
-<span class="material-symbols-outlined text-primary text-xl">grid_view</span>
+<div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+<span class="material-symbols-outlined text-emerald-400 text-xl">spa</span>
 </div>
-<h1 class="font-display font-bold text-lg tracking-[0.05em] text-white">LUMINA <span class="text-slate-400 font-normal">HUB</span></h1>
+<h1 class="font-display font-bold text-xl tracking-[0.05em] text-emerald-50 drop-shadow-sm">LUMINA <span class="text-emerald-400/70 font-medium">FOREST</span></h1>
 </div>
 <div class="flex items-center gap-6">
-<div class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-400">
-<a class="text-white hover:text-primary transition-colors" href="#">Dashboard</a>
-<a class="hover:text-white transition-colors" href="#">Analytics</a>
-<a class="hover:text-white transition-colors" href="#">Journal</a>
+<div class="hidden md:flex items-center gap-6 text-sm font-medium text-emerald-100/60">
+<a class="text-emerald-50 hover:text-emerald-300 transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-emerald-400 after:rounded-full" href="#">Sanctuary</a>
+<a class="hover:text-emerald-300 transition-colors" href="#">Growth</a>
+<a class="hover:text-emerald-300 transition-colors" href="#">Reflection</a>
 </div>
-<div class="h-6 w-[1px] bg-white/10 mx-2"></div>
-<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition-colors cursor-pointer group">
-<div class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)] animate-pulse"></div>
-<span class="text-xs font-medium text-slate-300 group-hover:text-white">Deep Work</span>
+<div class="h-6 w-[1px] bg-emerald-500/20 mx-2"></div>
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/30 border border-emerald-500/20 hover:bg-emerald-900/40 transition-colors cursor-pointer group shadow-inner">
+<div class="w-2 h-2 rounded-full bg-lime-400 shadow-[0_0_10px_rgba(163,230,53,0.8)] animate-pulse"></div>
+<span class="text-xs font-semibold text-emerald-100 group-hover:text-white">Deep Flow</span>
 </div>
-<div class="h-9 w-9 rounded-full border border-glass-border overflow-hidden bg-cover bg-center cursor-pointer shadow-lg shadow-black/20" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHZGgov6XO5gVjTcSlCDWbBVTOfgOwdNrrDHLSb_wmYO7uBFpr9qCVzUppEAAjt_kYoFODpooFIEUjls9L6zZLrGbjUqDpQpi4M1iCmFmTCsJPZNaUKfDZuSg9Xmx_l96OUl5I94fCQIUrvXJRo5g7l1yTIjPMdYtN8dS4rtMmRUyJ6PPFrj_uscEKI3UhgaLqR8SKzzzPHqzly5efbRMW1-qqr3DZsie5eXvsR4QbbhxTL1LiR9x7JeNjQYsn4hxF_-EcpIMqumEZ');"></div>
+<div class="h-10 w-10 rounded-full border-2 border-emerald-500/20 overflow-hidden bg-cover bg-center cursor-pointer shadow-lg shadow-black/30 hover:border-emerald-400/50 transition-colors" data-alt="User profile avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHZGgov6XO5gVjTcSlCDWbBVTOfgOwdNrrDHLSb_wmYO7uBFpr9qCVzUppEAAjt_kYoFODpooFIEUjls9L6zZLrGbjUqDpQpi4M1iCmFmTCsJPZNaUKfDZuSg9Xmx_l96OUl5I94fCQIUrvXJRo5g7l1yTIjPMdYtN8dS4rtMmRUyJ6PPFrj_uscEKI3UhgaLqR8SKzzzPHqzly5efbRMW1-qqr3DZsie5eXvsR4QbbhxTL1LiR9x7JeNjQYsn4hxF_-EcpIMqumEZ');"></div>
 </div>
 </nav>
-<main class="relative z-10 flex-1 w-full max-w-[1800px] mx-auto p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-80px)] overflow-hidden">
+<main class="relative z-10 flex-1 w-full max-w-[1800px] mx-auto p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-100px)] overflow-hidden">
 <section class="lg:col-span-3 flex flex-col gap-6 h-full overflow-hidden">
-<div class="glass-panel flex-1 rounded-2xl p-5 flex flex-col relative overflow-hidden group hover:border-primary/20 transition-colors">
-<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 blur-[50px] rounded-full pointer-events-none"></div>
-<div class="flex justify-between items-center mb-5">
+<div class="glass-panel flex-1 rounded-3xl p-6 flex flex-col relative overflow-hidden group hover:border-emerald-400/30 transition-colors moss-border">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500/10 blur-[60px] rounded-full pointer-events-none"></div>
+<div class="flex justify-between items-center mb-6">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-amber-400 text-lg">star</span>
-<h2 class="text-xs font-bold text-slate-300 tracking-wider uppercase">Priority Focus</h2>
+<span class="material-symbols-outlined text-lime-400 text-lg">eco</span>
+<h2 class="text-xs font-bold text-emerald-100/80 tracking-widest uppercase">Root Tasks</h2>
 </div>
-<button class="text-slate-500 hover:text-white transition-colors"><span class="material-symbols-outlined text-lg">add</span></button>
+<button class="text-emerald-400/50 hover:text-emerald-200 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-emerald-500/10"><span class="material-symbols-outlined text-lg">add</span></button>
 </div>
-<div class="space-y-3 overflow-y-auto pr-1 flex-1">
-<div class="p-4 rounded-xl bg-gradient-to-b from-primary/10 to-primary/5 border border-primary/20 shadow-[0_4px_20px_-4px_rgba(56,189,248,0.15)] flex flex-col gap-2 relative overflow-hidden">
-<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="space-y-4 overflow-y-auto pr-2 flex-1 custom-scrollbar">
+<div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-900/20 border border-emerald-500/30 shadow-[0_4px_20px_-4px_rgba(16,185,129,0.15)] flex flex-col gap-3 relative overflow-hidden group/active">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-lime-400 to-emerald-500"></div>
 <div class="flex items-start justify-between">
-<h3 class="text-sm font-semibold text-white leading-tight">Q4 Financial Review</h3>
-<span class="text-[10px] font-mono text-primary bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20">NOW</span>
+<h3 class="text-base font-bold text-white leading-tight">Q4 Financial Review</h3>
+<span class="text-[10px] font-bold text-lime-400 bg-lime-400/10 px-2 py-0.5 rounded-full border border-lime-400/20 shadow-[0_0_10px_-2px_rgba(163,230,53,0.3)]">NOW</span>
 </div>
-<p class="text-[11px] text-slate-400 line-clamp-2">Compile revenue streams from all departments and finalize the presentation deck.</p>
-<div class="flex items-center gap-2 mt-1">
-<span class="w-4 h-4 rounded-full border border-slate-600 flex items-center justify-center hover:border-primary hover:bg-primary/20 cursor-pointer transition-colors">
-<span class="material-symbols-outlined text-[10px] text-transparent hover:text-primary">check</span>
+<p class="text-xs text-emerald-100/60 leading-relaxed">Compile revenue streams from all departments and finalize the presentation deck.</p>
+<div class="flex items-center gap-3 mt-1">
+<span class="w-5 h-5 rounded-full border border-emerald-400/30 flex items-center justify-center hover:border-lime-400 hover:bg-lime-400/20 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[12px] text-transparent hover:text-lime-400">check</span>
 </span>
-<div class="h-1 flex-1 bg-slate-700/50 rounded-full overflow-hidden">
-<div class="h-full w-3/4 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-emerald-950/50 rounded-full overflow-hidden">
+<div class="h-full w-3/4 bg-gradient-to-r from-emerald-500 to-lime-400 rounded-full shadow-[0_0_8px_rgba(74,222,128,0.5)]"></div>
 </div>
-<span class="text-[10px] text-slate-400">75%</span>
+<span class="text-[10px] font-medium text-emerald-200">75%</span>
 </div>
 </div>
-<div class="p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 transition-all flex items-start gap-3 group/task cursor-pointer">
+<div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/10 hover:bg-emerald-900/30 hover:border-emerald-500/20 transition-all flex items-start gap-3 group/task cursor-pointer">
 <div class="mt-0.5">
-<input class="custom-checkbox h-4 w-4 rounded border-slate-600 bg-transparent text-primary focus:ring-offset-0 focus:ring-0 cursor-pointer" type="checkbox"/>
+<input class="custom-checkbox h-4 w-4 border-emerald-600 bg-transparent text-emerald-500 focus:ring-offset-0 focus:ring-0 cursor-pointer" type="checkbox"/>
 </div>
 <div class="flex-1">
-<h4 class="text-sm text-slate-200 font-medium group-hover/task:text-white">Client Meeting Notes</h4>
-<div class="flex items-center gap-2 mt-1">
-<span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-purple-500/10 text-purple-300 border border-purple-500/20">Admin</span>
-<span class="text-[10px] text-slate-500">14:00 Today</span>
+<h4 class="text-sm text-emerald-100/90 font-medium group-hover/task:text-white">Client Meeting Notes</h4>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/20">ADMIN</span>
+<span class="text-[10px] text-emerald-100/40">14:00 Today</span>
 </div>
 </div>
 </div>
-<div class="p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 transition-all flex items-start gap-3 group/task cursor-pointer">
+<div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/10 hover:bg-emerald-900/30 hover:border-emerald-500/20 transition-all flex items-start gap-3 group/task cursor-pointer">
 <div class="mt-0.5">
-<input class="custom-checkbox h-4 w-4 rounded border-slate-600 bg-transparent text-primary focus:ring-offset-0 focus:ring-0 cursor-pointer" type="checkbox"/>
+<input class="custom-checkbox h-4 w-4 border-emerald-600 bg-transparent text-emerald-500 focus:ring-offset-0 focus:ring-0 cursor-pointer" type="checkbox"/>
 </div>
 <div class="flex-1">
-<h4 class="text-sm text-slate-200 font-medium group-hover/task:text-white">Update Design System</h4>
-<div class="flex items-center gap-2 mt-1">
-<span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-pink-500/10 text-pink-300 border border-pink-500/20">Design</span>
+<h4 class="text-sm text-emerald-100/90 font-medium group-hover/task:text-white">Update Design System</h4>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/20">DESIGN</span>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="glass-panel h-1/3 rounded-2xl p-5 flex flex-col relative overflow-hidden">
+<div class="glass-panel h-1/3 rounded-3xl p-6 flex flex-col relative overflow-hidden moss-border">
 <div class="flex justify-between items-center mb-4">
-<h2 class="text-xs font-bold text-slate-400 tracking-wider uppercase">For Later</h2>
-<span class="text-[10px] text-slate-500 font-mono">3 items</span>
+<h2 class="text-xs font-bold text-emerald-100/60 tracking-widest uppercase">Seedlings</h2>
+<span class="text-[10px] text-emerald-100/40 font-mono bg-emerald-950/30 px-2 py-1 rounded-full">3 items</span>
 </div>
-<div class="flex-1 overflow-y-auto space-y-2 pr-1">
-<div class="flex items-center gap-3 p-2 rounded hover:bg-white/5 transition-colors group/later">
-<span class="material-symbols-outlined text-slate-600 text-sm group-hover/later:text-slate-400">drag_indicator</span>
-<span class="text-sm text-slate-400 line-through decoration-slate-600">Morning Emails</span>
+<div class="flex-1 overflow-y-auto space-y-2 pr-1 custom-scrollbar">
+<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-emerald-500/5 transition-colors group/later">
+<span class="material-symbols-outlined text-emerald-700 text-sm group-hover/later:text-emerald-400">drag_indicator</span>
+<span class="text-sm text-emerald-100/40 line-through decoration-emerald-700 font-light">Morning Emails</span>
 </div>
-<div class="flex items-center gap-3 p-2 rounded hover:bg-white/5 transition-colors group/later">
-<span class="material-symbols-outlined text-slate-600 text-sm group-hover/later:text-slate-400">drag_indicator</span>
-<span class="text-sm text-slate-300">Weekly Analytics Report</span>
+<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-emerald-500/5 transition-colors group/later">
+<span class="material-symbols-outlined text-emerald-700 text-sm group-hover/later:text-emerald-400">drag_indicator</span>
+<span class="text-sm text-emerald-100/80">Weekly Analytics Report</span>
 </div>
-<div class="flex items-center gap-3 p-2 rounded hover:bg-white/5 transition-colors group/later">
-<span class="material-symbols-outlined text-slate-600 text-sm group-hover/later:text-slate-400">drag_indicator</span>
-<span class="text-sm text-slate-300">Research Competitors</span>
+<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-emerald-500/5 transition-colors group/later">
+<span class="material-symbols-outlined text-emerald-700 text-sm group-hover/later:text-emerald-400">drag_indicator</span>
+<span class="text-sm text-emerald-100/80">Research Competitors</span>
 </div>
 </div>
 </div>
 </section>
 <section class="lg:col-span-6 flex flex-col h-full gap-6">
-<div class="glass-panel flex-1 rounded-2xl flex flex-col items-center justify-center relative overflow-hidden">
-<div class="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none">
-<div class="w-[500px] h-[500px] border border-white/5 rounded-full orbital-ring"></div>
-<div class="w-[350px] h-[350px] border border-white/5 rounded-full orbital-ring-reverse absolute"></div>
-<div class="w-[600px] h-[600px] border border-dashed border-white/5 rounded-full absolute opacity-50"></div>
+<div class="glass-panel flex-1 rounded-3xl flex flex-col items-center justify-center relative overflow-hidden moss-border">
+<div class="absolute inset-0 flex items-center justify-center opacity-40 pointer-events-none">
+<div class="w-[500px] h-[500px] border border-emerald-500/10 rounded-full orbital-ring"></div>
+<div class="w-[380px] h-[380px] border border-dashed border-emerald-400/10 rounded-full orbital-ring-reverse absolute"></div>
+<div class="w-[650px] h-[650px] border border-lime-400/5 rounded-full absolute opacity-30"></div>
 </div>
 <div class="relative z-10 flex items-center justify-center">
-<div class="absolute inset-0 bg-primary/20 blur-[80px] rounded-full"></div>
-<div class="relative w-[320px] h-[320px]">
-<svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
-<circle cx="50" cy="50" fill="none" r="45" stroke="rgba(255,255,255,0.05)" stroke-width="1"></circle>
-<circle class="drop-shadow-[0_0_15px_rgba(56,189,248,0.5)]" cx="50" cy="50" fill="none" r="45" stroke="url(#gradient)" stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round" stroke-width="1.5"></circle>
-<circle class="shadow-glow" cx="50" cy="5" fill="#38bdf8" r="1.5"></circle>
+<div class="absolute inset-0 bg-emerald-500/10 blur-[90px] rounded-full"></div>
+<div class="relative w-[340px] h-[340px]">
+<svg class="w-full h-full -rotate-90 drop-shadow-[0_0_30px_rgba(74,222,128,0.2)]" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="rgba(16, 185, 129, 0.1)" stroke-width="2"></circle>
+<circle class="drop-shadow-[0_0_15px_rgba(74,222,128,0.4)] transition-all duration-1000 ease-linear" cx="50" cy="50" fill="none" r="45" stroke="url(#forest-gradient-stroke)" stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round" stroke-width="2.5"></circle>
+<circle class="shadow-glow" cx="50" cy="5" fill="#a3e635" filter="drop-shadow(0 0 4px #a3e635)" r="2.5"></circle>
 <defs>
-<linearGradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
-<stop offset="0%" stop-color="#38bdf8"></stop>
-<stop offset="100%" stop-color="#818cf8"></stop>
+<linearGradient id="forest-gradient-stroke" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#34d399"></stop> 
+<stop offset="100%" stop-color="#a3e635"></stop> 
 </linearGradient>
 </defs>
 </svg>
 <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-<div class="flex items-center gap-2 mb-2 px-3 py-1 rounded-full bg-white/5 border border-white/5 backdrop-blur-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
-<span class="text-[10px] font-bold tracking-widest uppercase text-slate-300">Pomodoro</span>
+<div class="flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/20 backdrop-blur-md shadow-lg">
+<span class="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse shadow-[0_0_8px_#a3e635]"></span>
+<span class="text-[11px] font-bold tracking-widest uppercase text-emerald-100/90">Deep Focus</span>
 </div>
-<div class="font-display font-black text-7xl text-white tracking-tighter tabular-nums drop-shadow-2xl bg-clip-text text-transparent bg-gradient-to-b from-white to-slate-300">
-                            25:00
-                        </div>
-<p class="text-slate-400 text-sm font-light mt-1">Focus Session 3/4</p>
+<div class="font-display font-bold text-8xl text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-200 tracking-tighter tabular-nums drop-shadow-2xl">
+                                25:00
+                            </div>
+<p class="text-emerald-100/50 text-base font-medium mt-2 tracking-wide">Session 3 <span class="mx-1 text-emerald-500/50">/</span> 4</p>
 </div>
 </div>
 </div>
-<div class="mt-12 flex items-center gap-8 relative z-20">
-<button class="group flex flex-col items-center gap-2 text-slate-400 hover:text-white transition-colors">
-<div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 group-hover:bg-white/10 transition-all">
-<span class="material-symbols-outlined text-xl">replay</span>
+<div class="mt-16 flex items-center gap-10 relative z-20">
+<button class="group flex flex-col items-center gap-2 text-emerald-100/40 hover:text-emerald-100 transition-colors">
+<div class="w-14 h-14 rounded-full border border-emerald-500/10 flex items-center justify-center bg-emerald-950/20 group-hover:bg-emerald-900/40 group-hover:border-emerald-500/30 transition-all backdrop-blur-sm shadow-lg">
+<span class="material-symbols-outlined text-2xl group-hover:-rotate-180 transition-transform duration-500">replay</span>
 </div>
-<span class="text-[10px] tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-opacity">Reset</span>
+<span class="text-[10px] tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity font-bold">Reset</span>
 </button>
 <button class="group relative">
-<div class="absolute inset-0 bg-primary/40 blur-xl rounded-full group-hover:bg-primary/60 transition-colors"></div>
-<div class="w-20 h-20 rounded-full bg-gradient-to-b from-primary to-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/30 border border-white/20 relative z-10 hover:scale-105 active:scale-95 transition-transform">
-<span class="material-symbols-outlined text-4xl fill-current">play_arrow</span>
+<div class="absolute inset-0 bg-lime-400/20 blur-xl rounded-full group-hover:bg-lime-400/40 transition-colors duration-500"></div>
+<div class="w-24 h-24 rounded-full bg-gradient-to-br from-lime-400 to-emerald-600 flex items-center justify-center text-white shadow-[0_8px_30px_rgba(16,185,129,0.4)] border border-emerald-100/20 relative z-10 hover:scale-105 active:scale-95 transition-all duration-300 group-hover:shadow-[0_8px_40px_rgba(74,222,128,0.5)]">
+<span class="material-symbols-outlined text-5xl fill-current ml-1">play_arrow</span>
 </div>
 </button>
-<button class="group flex flex-col items-center gap-2 text-slate-400 hover:text-white transition-colors">
-<div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 group-hover:bg-white/10 transition-all">
-<span class="material-symbols-outlined text-xl">skip_next</span>
+<button class="group flex flex-col items-center gap-2 text-emerald-100/40 hover:text-emerald-100 transition-colors">
+<div class="w-14 h-14 rounded-full border border-emerald-500/10 flex items-center justify-center bg-emerald-950/20 group-hover:bg-emerald-900/40 group-hover:border-emerald-500/30 transition-all backdrop-blur-sm shadow-lg">
+<span class="material-symbols-outlined text-2xl group-hover:translate-x-0.5 transition-transform">skip_next</span>
 </div>
-<span class="text-[10px] tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-opacity">Skip</span>
+<span class="text-[10px] tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity font-bold">Skip</span>
 </button>
 </div>
-<div class="absolute bottom-8 flex gap-6 text-xs font-medium text-slate-500">
-<span class="cursor-pointer hover:text-primary transition-colors">Short Break</span>
-<span class="text-primary cursor-pointer border-b border-primary pb-0.5">Focus</span>
-<span class="cursor-pointer hover:text-primary transition-colors">Long Break</span>
+<div class="absolute bottom-10 flex gap-8 text-sm font-semibold text-emerald-100/40">
+<span class="cursor-pointer hover:text-emerald-300 transition-colors py-1">Short Break</span>
+<span class="text-lime-400 cursor-pointer border-b-2 border-lime-400 pb-1 shadow-[0_10px_20px_-10px_rgba(163,230,53,0.5)]">Focus</span>
+<span class="cursor-pointer hover:text-emerald-300 transition-colors py-1">Long Break</span>
 </div>
 </div>
 </section>
 <section class="lg:col-span-3 flex flex-col gap-6 h-full">
-<div class="glass-panel h-[60%] rounded-2xl p-5 flex flex-col relative overflow-hidden">
-<div class="absolute -bottom-10 -left-10 w-32 h-32 bg-indigo-500/10 blur-[50px] rounded-full pointer-events-none"></div>
-<div class="flex justify-between items-center mb-6">
-<h2 class="text-xs font-bold text-slate-400 tracking-wider uppercase">Soundscape</h2>
-<div class="flex items-center gap-2 px-2 py-1 rounded bg-white/5 border border-white/5">
-<span class="material-symbols-outlined text-slate-400 text-sm">volume_up</span>
-<span class="text-[10px] font-mono text-slate-300">42%</span>
+<div class="glass-panel h-[60%] rounded-3xl p-6 flex flex-col relative overflow-hidden moss-border">
+<div class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500/10 blur-[60px] rounded-full pointer-events-none"></div>
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-xs font-bold text-emerald-100/60 tracking-widest uppercase">Atmosphere</h2>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/20">
+<span class="material-symbols-outlined text-emerald-400 text-sm">volume_up</span>
+<span class="text-[10px] font-mono text-emerald-100/80 font-bold">42%</span>
 </div>
 </div>
-<div class="grid grid-cols-3 gap-2 flex-1 items-end pb-2">
+<div class="grid grid-cols-3 gap-2 flex-1 items-end pb-4">
 <div class="flex flex-col items-center h-full group">
-<div class="flex-1 w-10 bg-black/20 rounded-full p-1 relative border border-white/5 overflow-hidden group-hover:border-white/10 transition-colors">
-<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-blue-500/40 to-blue-400/10 transition-all duration-300" style="height: 65%"></div>
+<div class="flex-1 w-12 bg-emerald-950/40 rounded-[2rem] p-1.5 relative border border-emerald-500/10 overflow-hidden group-hover:border-emerald-500/20 transition-colors shadow-inner">
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-blue-500/60 to-blue-400/20 transition-all duration-300 rounded-b-[1.5rem]" style="height: 65%"></div>
 <div class="vertical-slider-container w-full h-full absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-<input class="vertical-slider w-[120%] h-full cursor-ns-resize" max="100" min="0" type="range" value="65"/>
+<input class="vertical-slider w-[140%] h-full cursor-ns-resize" max="100" min="0" type="range" value="65"/>
 </div>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-white/30 rounded-full animate-pulse"></div>
 </div>
-<div class="mt-3 flex flex-col items-center gap-1">
-<span class="material-symbols-outlined text-slate-400 text-lg group-hover:text-blue-400 transition-colors">water_drop</span>
-<span class="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">Rain</span>
-</div>
-</div>
-<div class="flex flex-col items-center h-full group">
-<div class="flex-1 w-10 bg-black/20 rounded-full p-1 relative border border-white/5 overflow-hidden group-hover:border-white/10 transition-colors">
-<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-500/40 to-emerald-400/10 transition-all duration-300" style="height: 30%"></div>
-<div class="vertical-slider-container w-full h-full absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-<input class="vertical-slider w-[120%] h-full cursor-ns-resize" max="100" min="0" type="range" value="30"/>
-</div>
-</div>
-<div class="mt-3 flex flex-col items-center gap-1">
-<span class="material-symbols-outlined text-slate-400 text-lg group-hover:text-emerald-400 transition-colors">forest</span>
-<span class="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">Nature</span>
+<div class="mt-4 flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-emerald-100/40 text-xl group-hover:text-blue-400 transition-colors">water_drop</span>
+<span class="text-[10px] uppercase tracking-wider text-emerald-100/50 font-bold">Rain</span>
 </div>
 </div>
 <div class="flex flex-col items-center h-full group">
-<div class="flex-1 w-10 bg-black/20 rounded-full p-1 relative border border-white/5 overflow-hidden group-hover:border-white/10 transition-colors">
-<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-orange-500/40 to-orange-400/10 transition-all duration-300" style="height: 15%"></div>
+<div class="flex-1 w-12 bg-emerald-950/40 rounded-[2rem] p-1.5 relative border border-emerald-500/10 overflow-hidden group-hover:border-emerald-500/20 transition-colors shadow-inner">
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-500/60 to-emerald-400/20 transition-all duration-300 rounded-b-[1.5rem]" style="height: 30%"></div>
 <div class="vertical-slider-container w-full h-full absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-<input class="vertical-slider w-[120%] h-full cursor-ns-resize" max="100" min="0" type="range" value="15"/>
+<input class="vertical-slider w-[140%] h-full cursor-ns-resize" max="100" min="0" type="range" value="30"/>
 </div>
 </div>
-<div class="mt-3 flex flex-col items-center gap-1">
-<span class="material-symbols-outlined text-slate-400 text-lg group-hover:text-orange-400 transition-colors">coffee</span>
-<span class="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">Cafe</span>
+<div class="mt-4 flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-emerald-100/40 text-xl group-hover:text-emerald-400 transition-colors">forest</span>
+<span class="text-[10px] uppercase tracking-wider text-emerald-100/50 font-bold">Nature</span>
+</div>
+</div>
+<div class="flex flex-col items-center h-full group">
+<div class="flex-1 w-12 bg-emerald-950/40 rounded-[2rem] p-1.5 relative border border-emerald-500/10 overflow-hidden group-hover:border-emerald-500/20 transition-colors shadow-inner">
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-indigo-500/60 to-indigo-400/20 transition-all duration-300 rounded-b-[1.5rem]" style="height: 15%"></div>
+<div class="vertical-slider-container w-full h-full absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+<input class="vertical-slider w-[140%] h-full cursor-ns-resize" max="100" min="0" type="range" value="15"/>
+</div>
+</div>
+<div class="mt-4 flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-emerald-100/40 text-xl group-hover:text-indigo-400 transition-colors">nights_stay</span>
+<span class="text-[10px] uppercase tracking-wider text-emerald-100/50 font-bold">Night</span>
 </div>
 </div>
 </div>
 </div>
-<div class="glass-panel flex-1 rounded-2xl p-5 flex flex-col relative overflow-hidden group">
+<div class="glass-panel flex-1 rounded-3xl p-6 flex flex-col relative overflow-hidden group moss-border">
 <div class="flex justify-between items-center mb-3">
-<h2 class="text-xs font-bold text-slate-400 tracking-wider uppercase">Quick Notes</h2>
-<span class="material-symbols-outlined text-slate-500 text-sm hover:text-white cursor-pointer">history_edu</span>
+<h2 class="text-xs font-bold text-emerald-100/60 tracking-widest uppercase">Field Notes</h2>
+<span class="material-symbols-outlined text-emerald-100/40 text-lg hover:text-white cursor-pointer transition-colors">history_edu</span>
 </div>
-<textarea class="flex-1 w-full bg-transparent border-0 resize-none text-sm text-slate-300 placeholder-slate-600 focus:ring-0 p-0 leading-relaxed custom-scrollbar" placeholder="Type your thoughts here..."></textarea>
-<div class="mt-2 pt-2 border-t border-white/5 flex justify-between items-center text-[10px] text-slate-500">
+<textarea class="flex-1 w-full bg-transparent border-0 resize-none text-sm text-emerald-100/90 placeholder-emerald-100/30 focus:ring-0 p-0 leading-relaxed custom-scrollbar" placeholder="Plant your thoughts here..."></textarea>
+<div class="mt-2 pt-3 border-t border-emerald-500/10 flex justify-between items-center text-[10px] text-emerald-100/40 font-medium">
 <span>Last edited 5m ago</span>
-<span class="hover:text-primary cursor-pointer">Save</span>
+<span class="hover:text-lime-400 cursor-pointer transition-colors uppercase tracking-wider font-bold">Save</span>
 </div>
 </div>
 </section>
